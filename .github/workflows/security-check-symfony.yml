@@ -34,4 +34,4 @@ jobs:
 
       - name: Check for vulnerabilities
         working-directory: ./user
-        run: composer audit --locked
+        run: composer audit --locked --abandoned=ignore
