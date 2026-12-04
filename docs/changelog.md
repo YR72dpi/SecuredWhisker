@@ -10,9 +10,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- Upgrade Go to 1.26.11 and refresh the Go module dependencies.
+- Upgrade PHP runtime images to 8.5.13 and refresh Symfony and Composer dependencies.
+- Refresh the generated Symfony configuration reference for the updated dependencies.
+- Update the Go and Symfony security scans to use the upgraded runtimes.
+
 ### Fixed
 
-- go and symfony security vulnerability
+- Resolve Go and Symfony security vulnerabilities reported by dependency scans.
 
 
 ## [1.4.4] - 2026-11-04
