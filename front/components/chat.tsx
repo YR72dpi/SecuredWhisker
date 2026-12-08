@@ -38,7 +38,7 @@ export function Chat({
     const connectWebSocket = useCallback(() => {
         if (!room) return;
 
-        const socket = new WebSocket(WS_PROTOCOL + "://" + process.env.NEXT_PUBLIC_MESSAGE_HOST + `/ws?room=${room}`);
+        const socket = new WebSocket(WS_PROTOCOL + "://" + process.env.NEXT_PUBLIC_USER_HOST + `/ws?room=${room}`);
         ws.current = socket;
 
         socket.onopen = () => {

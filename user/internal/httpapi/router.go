@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"securedWhisker/user/internal/auth"
+	"securedWhisker/user/internal/wsrelay"
 )
 
 // RegisterRoutes mounts every route of the service, mirroring the Symfony
@@ -14,6 +15,11 @@ func RegisterRoutes(router *gin.Engine, deps *Dependencies) {
 
 	// IndexController
 	router.GET("/", deps.IndexHandler)
+
+	// Real-time message relay, previously provided by the standalone
+	// "message" micro-service: clients connect to /ws?room=<id> and every
+	// message sent in a room is broadcast to the other clients in it.
+	router.GET("/ws", wsrelay.ServeWS(deps.WSHub, deps.Logger))
 
 	api := router.Group("/api")
 	{

@@ -67,7 +67,7 @@ That's all.
 
 Copy [`.env.example`](./.env.example) to `.env` for the production stack, or
 copy [`.env.dev.example`](./.env.dev.example) to `.env.dev` for development.
-Set `SERVER_HOST`, `SOCKET_HOST`, and `NEXTJS_DOMAIN` to the hostnames used by
+Set `SERVER_HOST` and `NEXTJS_DOMAIN` to the hostnames used by
 your deployment. Set `GPT_API_KEY` for the translation service and configure
 `VAPID_PUBLIC_KEY` with its matching `VAPID_PRIVATE_KEY` for push notifications.
 

@@ -12,9 +12,6 @@ This file describes the repository structure and the overall architecture to hel
     - Framework: __Gin__
     - ORM: __GORM__
     - Database: __PostgreSQL__
-
-- Messages management
-    - Language: __GO__
     - WebSocket: __Gorilla WebSocket__
 
 - Translator : [YR72dpi/TextManagerGPT](https://github.com/YR72dpi/TextManagerGPT)
@@ -33,8 +30,7 @@ All of that are Docker-_ized_
 
 SecuredWhisker is organized as microservices:
 
-- `user/`: Go (Gin) microservice (user management, REST API)
-- `message/`: Go microservice (WebSocket, message delivery/storage)
+- `user/`: Go (Gin) microservice (user management, REST API, WebSocket)
 - `front/`: Next.js application (client UI)
 - `TextManagerGPT/`: translation service
 
@@ -45,8 +41,7 @@ Each service contains a `Dockerfile` and the necessary configuration to run with
 ```
 /
 ├─ front/                # Next.js (UI)
-├─ user/                 # Go/Gin (REST API)
-├─ message/              # Go (WebSocket)
+├─ user/                 # Go/Gin (REST API + WebSocket)
 ├─ TextManagerGPT/       # Translation service
 ├─ docker-compose.yml
 ├─ docker-compose.dev.yml
@@ -65,8 +60,7 @@ docker compose -f docker-compose.dev.yml up --build -d
 ## Where to look first
 
 - Frontend: `front/` (npm scripts, Dockerfile)
-- User API: `user/` (routes, controllers, config)
-- WebSocket: `message/` (server entrypoint, protocols)
+- User API & WebSocket: `user/` (routes, controllers, config, websocket relay)
 
 # Network architecture
 
@@ -77,7 +71,6 @@ docker compose -f docker-compose.dev.yml up --build -d
 graph LR;
     subgraph "Microservices Architecture"
         UserService["User management"] 
-        MessageService["Messages management"]
         UserDatabase[("User Database")]
         Translator["Translator"]
     end
@@ -88,7 +81,7 @@ graph LR;
     UserService -->|Storage| UserDatabase
     UserService -->|Storage| Translator
 
-    Frontend -->|WebSocket| MessageService
+    Frontend -->|WebSocket| UserService
 ```
 
 ### When messages are translate
@@ -97,7 +90,6 @@ graph LR;
 graph LR;
     subgraph "Microservices Architecture"
         UserService["User management"] 
-        MessageService["Messages management"]
         Translator["Translator"]
     end
 
@@ -107,6 +99,6 @@ graph LR;
     UserService -- 2 --> Translator
     Translator -- 3 --> UserService
     UserService -- 4 --> Frontend
-    Frontend -- 5 --> MessageService
+    Frontend -- 5 --> UserService
 
 ```

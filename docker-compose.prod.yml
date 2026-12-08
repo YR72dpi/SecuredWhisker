@@ -1,20 +1,4 @@
 services:
-  message:
-    container_name: message-microservice
-    build:
-      context: ./message
-      dockerfile: Dockerfile
-    ports:
-      - "${SOCKET_PORT}:8080"
-    environment:
-      SHOW_ONLY_ERROR: ${SHOW_ONLY_ERROR}
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.message.rule=Host(`${SOCKET_HOST}`)"
-      - "traefik.http.routers.message.entrypoints=websecure"
-      - "traefik.http.routers.message.tls.certresolver=myresolver"
-      - "traefik.http.services.message.loadbalancer.server.port=8080"
-
   user:
     container_name: user-microservice
     build:
@@ -73,7 +57,6 @@ services:
       args:
         NEXT_PUBLIC_GPT_ENABLED: ${GPT_API_KEY:+true}
         NEXT_PUBLIC_USER_HOST: ${SERVER_HOST}
-        NEXT_PUBLIC_MESSAGE_HOST: ${SOCKET_HOST}
         NEXT_PUBLIC_APP_VERSION: ${VERSION}
         NEXT_PUBLIC_IP_WHITELIST: ${IP_WHITELIST}
         NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY}
@@ -86,7 +69,6 @@ services:
       - app-network
     depends_on:
       - user
-      - message
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.next-app.rule=Host(`${NEXTJS_DOMAIN}`)"

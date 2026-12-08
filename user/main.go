@@ -1,6 +1,7 @@
 // Command user is SecuredWhisker's Go/Gin "user" micro-service: user
 // accounts, JWT authentication, RSA based secret exchange, friendships,
-// encrypted message relay and push notification subscriptions.
+// real-time WebSocket message relay, encrypted message storage and push
+// notification subscriptions.
 package main
 
 import (
@@ -23,6 +24,7 @@ import (
 	"securedWhisker/user/internal/logging"
 	"securedWhisker/user/internal/middleware"
 	"securedWhisker/user/internal/repository"
+	"securedWhisker/user/internal/wsrelay"
 )
 
 func main() {
@@ -51,6 +53,10 @@ func main() {
 	}
 	logger.WithField("private_key", cfg.JWTPrivateKeyPath).Info("JWT RSA keypair ready")
 
+	wsHub := wsrelay.NewHub()
+	go wsHub.Run()
+	logger.Info("WebSocket message relay hub started")
+
 	deps := &httpapi.Dependencies{
 		Config: cfg,
 		Logger: logger,
@@ -64,6 +70,7 @@ func main() {
 		JWTService: jwtService,
 		RSAService: rsaService,
 		Cache:      cache.NewTTLCache(),
+		WSHub:      wsHub,
 	}
 
 	if cfg.IsProd() {

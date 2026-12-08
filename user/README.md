@@ -2,13 +2,18 @@
 
 Go (Gin) implementation of SecuredWhisker's `user` micro-service (formerly a
 Symfony/PHP application, fully ported to Go). It exposes the JSON HTTP API
-consumed by the front-end and the `message` service, backed by a PostgreSQL
-schema.
+and the real-time WebSocket message relay consumed by the front-end, backed
+by a PostgreSQL schema.
 
 ## Features
 
-- **Routing**: `/`, `/api/publicKey`, `/api/user/...`, `/api/protected/...`,
-  `/api/messages/...`, `/api/notification/...`, `/api/qrcodce/...`.
+- **Routing**: `/`, `/ws`, `/api/publicKey`, `/api/user/...`,
+  `/api/protected/...`, `/api/messages/...`, `/api/notification/...`,
+  `/api/qrcodce/...`.
+- **WebSocket message relay** (`internal/wsrelay`): `GET /ws?room=<id>`
+  upgrades the connection and broadcasts every message sent in a room to
+  every other client connected to that same room. Formerly provided by a
+  standalone "message" micro-service, now merged into this service.
 - **Authentication**: RS256 JWT bearer tokens (`internal/auth`), issued on
   `/api/user/login` and required on every `/api/protected`, `/api/messages`
   and `/api/qrcodce` route. The signing keypair is generated automatically
@@ -52,7 +57,7 @@ docker run --rm -p 8000:8000 --env-file .env -v ${PWD}/docker-keys:/app/config/k
 ```
 
 See the repository root `docker-compose.yml` / `docker-compose.dev.yml` for
-the full stack (database, message service, front-end, ...).
+the full stack (database, front-end, ...).
 
 ## Tests
 

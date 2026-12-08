@@ -9,6 +9,7 @@ import (
 	"securedWhisker/user/internal/config"
 	"securedWhisker/user/internal/cryptoutil"
 	"securedWhisker/user/internal/repository"
+	"securedWhisker/user/internal/wsrelay"
 )
 
 // Dependencies groups every shared service needed by the HTTP handlers,
@@ -26,4 +27,5 @@ type Dependencies struct {
 	JWTService *auth.JWTService
 	RSAService *cryptoutil.RSAService
 	Cache      *cache.TTLCache
+	WSHub      *wsrelay.Hub
 }
