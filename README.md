@@ -84,19 +84,23 @@ docker compose --env-file .env.dev -f docker-compose.dev.yml up --build
 
 ## ChangeLog
 
-## [1.4.0] - 2025-12-15
+## [1.4.4] - 2026-11-04
 
 ### Added
 
-- Full doc
+- Document SecuredWhisker KeyBox as a private-key protection option.
 
 ### Changed
 
-- Refoctor code management
+- Enable GitHub Actions on pushes and pull requests.
+- Upgrade service runtimes and tooling, including PHP 8.5, Go 1.26.10, and the frontend lint configuration.
+- Align Dockerfiles, Compose services, and environment variables.
+- Enable Doctrine native lazy objects.
 
 ### Fixed
 
-- Security issue on Nextjs
+- Resolve Composer and Go dependency vulnerability findings.
+- Remove the Doctrine and Symfony deprecation warnings.
 
 ---
 
