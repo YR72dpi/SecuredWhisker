@@ -1,26 +1,17 @@
-###> symfony/framework-bundle ###
-/.env.local
-/.env.local.php
-/.env.*.local
-/config/secrets/prod/prod.decrypt.private.php
-/public/bundles/
-/var/
-/vendor/
-/migrations/
-###< symfony/framework-bundle ###
+# Environment
+.env
 
-###> symfony/phpunit-bridge ###
-.phpunit.result.cache
-/phpunit.xml
-###< symfony/phpunit-bridge ###
+# Build artifacts
+*.exe
+*.test
+/tmp/
+build-errors.log
 
-###> phpunit/phpunit ###
-/phpunit.xml
-.phpunit.result.cache
-###< phpunit/phpunit ###
+# RSA key material generated at runtime (see internal/cryptoutil)
+/config/keys/*.key
 
-/config/keys/
-
-###> lexik/jwt-authentication-bundle ###
+# JWT RS256 key material generated at runtime (see internal/auth)
 /config/jwt/*.pem
-###< lexik/jwt-authentication-bundle ###
+
+# IDE
+.vscode/
