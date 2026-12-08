@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"securedWhisker/user/internal/models"
+	"securedWhisker/back/internal/models"
 )
 
 // FriendshipRepository provides persistence operations for

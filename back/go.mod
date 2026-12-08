@@ -1,4 +1,4 @@
-module securedWhisker/user
+module securedWhisker/back
 
 go 1.26.11
 

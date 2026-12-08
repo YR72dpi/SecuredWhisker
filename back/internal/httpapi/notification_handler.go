@@ -5,8 +5,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"securedWhisker/user/internal/auth"
-	"securedWhisker/user/internal/models"
+	"securedWhisker/back/internal/auth"
+	"securedWhisker/back/internal/models"
 )
 
 type addSubscriptionRequest struct {

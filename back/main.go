@@ -15,16 +15,16 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 
-	"securedWhisker/user/internal/auth"
-	"securedWhisker/user/internal/cache"
-	"securedWhisker/user/internal/config"
-	"securedWhisker/user/internal/cryptoutil"
-	"securedWhisker/user/internal/database"
-	"securedWhisker/user/internal/httpapi"
-	"securedWhisker/user/internal/logging"
-	"securedWhisker/user/internal/middleware"
-	"securedWhisker/user/internal/repository"
-	"securedWhisker/user/internal/wsrelay"
+	"securedWhisker/back/internal/auth"
+	"securedWhisker/back/internal/cache"
+	"securedWhisker/back/internal/config"
+	"securedWhisker/back/internal/cryptoutil"
+	"securedWhisker/back/internal/database"
+	"securedWhisker/back/internal/httpapi"
+	"securedWhisker/back/internal/logging"
+	"securedWhisker/back/internal/middleware"
+	"securedWhisker/back/internal/repository"
+	"securedWhisker/back/internal/wsrelay"
 )
 
 func main() {

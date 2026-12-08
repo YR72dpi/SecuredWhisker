@@ -14,7 +14,7 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"securedWhisker/user/internal/models"
+	"securedWhisker/back/internal/models"
 )
 
 // Connect opens a PostgreSQL connection pool from a Symfony-style

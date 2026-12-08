@@ -3,7 +3,7 @@ package repository
 import (
 	"gorm.io/gorm"
 
-	"securedWhisker/user/internal/models"
+	"securedWhisker/back/internal/models"
 )
 
 // UserNotificationSubscriptionRepository provides persistence operations for

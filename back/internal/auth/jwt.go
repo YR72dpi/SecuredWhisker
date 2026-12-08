@@ -13,7 +13,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/sirupsen/logrus"
 
-	"securedWhisker/user/internal/models"
+	"securedWhisker/back/internal/models"
 )
 
 const jwtKeyBits = 2048
