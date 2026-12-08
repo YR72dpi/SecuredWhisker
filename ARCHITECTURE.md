@@ -8,9 +8,9 @@ This file describes the repository structure and the overall architecture to hel
 - Domain and ssl management : Traefik 
 
 - User management
-    - Language: __PHP__
-    - Framework: __Symfony__
-    - ORM: __Doctrine__
+    - Language: __Go__
+    - Framework: __Gin__
+    - ORM: __GORM__
     - Database: __PostgreSQL__
 
 - Messages management
@@ -33,7 +33,7 @@ All of that are Docker-_ized_
 
 SecuredWhisker is organized as microservices:
 
-- `user/`: Symfony service (user management, REST API)
+- `user/`: Go (Gin) microservice (user management, REST API)
 - `message/`: Go microservice (WebSocket, message delivery/storage)
 - `front/`: Next.js application (client UI)
 - `TextManagerGPT/`: translation service
@@ -45,7 +45,7 @@ Each service contains a `Dockerfile` and the necessary configuration to run with
 ```
 /
 ├─ front/                # Next.js (UI)
-├─ user/                 # Symfony (REST API)
+├─ user/                 # Go/Gin (REST API)
 ├─ message/              # Go (WebSocket)
 ├─ TextManagerGPT/       # Translation service
 ├─ docker-compose.yml

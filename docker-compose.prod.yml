@@ -21,7 +21,7 @@ services:
       context: ./user
       dockerfile: Dockerfile
     ports:
-      - '${SYMFONY_PORT}:8000'
+      - '${USER_PORT}:8000'
     volumes:
       - ./docker/jwt:/app/config/jwt:rw
       - ./docker/keys:/app/config/keys:rw
@@ -30,7 +30,7 @@ services:
       CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN}
       LIMIT_MESSAGES_AGE: ${LIMIT_MESSAGES_AGE}
       TRANSLATE_API_URL: http://text-manager-gpt:3000
-      SYMFONY_PROJECT_NAME: securedWhisker
+      APP_SECRET: ${APP_SECRET}
       DATABASE_URL: "pgsql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}?serverVersion=16&charset=utf8"
     depends_on:
       database:
