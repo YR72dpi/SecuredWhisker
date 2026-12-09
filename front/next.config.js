@@ -18,8 +18,9 @@ if (isProduction) {
   contentSecurityPolicy.push("script-src 'self' 'unsafe-inline'")
   contentSecurityPolicy.push("style-src 'self' 'unsafe-inline'")
 } else {
-  contentSecurityPolicy.push("script-src 'self' 'eval'")
   contentSecurityPolicy.push("connect-src 'self' https: wss: http: ws:")
+  contentSecurityPolicy.push("script-src 'self' 'unsafe-eval'")
+  contentSecurityPolicy.push("style-src 'self' 'unsafe-eval'")
 } 
 
 const nextConfig = {
