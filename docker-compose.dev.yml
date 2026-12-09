@@ -83,23 +83,6 @@ services:
       - "traefik.http.routers.dev-next-app.tls.certresolver=myresolver"
       - "traefik.http.services.dev-next-app.loadbalancer.server.port=3000"
 
-  dev-text-manager-gpt:
-    build:
-      context: ./TextManagerGPT
-      dockerfile: Dockerfile
-    container_name: dev-TextManagerGPT
-    ports:
-      - "${TextManagerGPT_PORT}:3000"
-    environment:
-      NODE_ENV: development
-      GPT_API_KEY: ${GPT_API_KEY}
-      GPT_MODEL: ${GPT_MODEL:-gpt-4o-mini}
-      GPT_TEMPERATURE: ${GPT_TEMPERATURE:-0.5}
-      PORT: "3000"
-    command: npm run dev
-    networks:
-      - dev-app-network
-
 networks:
   dev-app-network:
     driver: bridge
