@@ -18,7 +18,6 @@ else contentSecurityPolicy.push("connect-src 'self' https: wss: http: ws:")
 
 const nextConfig = {
   reactStrictMode: true,
-  allowedDevOrigins: !isProduction ? [process.env.NEXTJS_DOMAIN] : [],
   async headers() {
     const securityHeaders = [
       {
@@ -95,5 +94,9 @@ const nextConfig = {
     ]
   },
 }
+
+if(!isProduction) nextConfig.push({
+  allowedDevOrigins: [process.env.NEXTJS_DOMAIN],
+})
 
 export default nextConfig;
