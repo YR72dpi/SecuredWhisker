@@ -20,8 +20,8 @@ services:
     depends_on:
       dev-database:
         condition: service_healthy
-      dev-text-manager-gpt:
-        condition: service_started
+      # dev-text-manager-gpt:
+      #   condition: service_started
     networks:
       - dev-app-network
     labels:
