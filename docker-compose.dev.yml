@@ -6,10 +6,10 @@ services:
       dockerfile: Dockerfile.dev
     ports:
       - '${USER_PORT}:8000'
+    env_file:
+      - .env.dev
     volumes:
-    # Uncomment the following lines if you want to use volumes for local development
       - './back/:/app'
-      - './.env.dev:/app/.env:ro'
     environment:
       APP_ENV: dev
       CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN}
