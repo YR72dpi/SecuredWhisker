@@ -6,22 +6,15 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   'upgrade-insecure-requests',
 ]
 
-
-
-if (isProduction) {
-  contentSecurityPolicy.push("connect-src 'self' https: wss:")
-  contentSecurityPolicy.push("script-src 'self' 'unsafe-inline'")
-  contentSecurityPolicy.push("style-src 'self' 'unsafe-inline'")
-} else {
-  contentSecurityPolicy.push("connect-src 'self' https: wss: http: ws:")
-  contentSecurityPolicy.push("script-src 'self' 'unsafe-eval'")
-  contentSecurityPolicy.push("style-src 'self' 'unsafe-eval'")
-} 
+if (isProduction) contentSecurityPolicy.push("connect-src 'self' https: wss:")
+else contentSecurityPolicy.push("connect-src 'self' https: wss: http: ws:")
 
 const nextConfig = {
   reactStrictMode: true,
