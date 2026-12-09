@@ -1,6 +1,6 @@
 services:
-  user:
-    container_name: user-microservice
+  back:
+    container_name: back-microservice
     build:
       context: ./back
       dockerfile: Dockerfile
@@ -23,13 +23,13 @@ services:
       - app-network
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.user.rule=Host(`${SERVER_HOST}`)"
-      - "traefik.http.routers.user.entrypoints=websecure"
-      - "traefik.http.routers.user.tls.certresolver=myresolver"
-      - "traefik.http.services.user.loadbalancer.server.port=8000"
+      - "traefik.http.routers.back.rule=Host(`${SERVER_HOST}`)"
+      - "traefik.http.routers.back.entrypoints=websecure"
+      - "traefik.http.routers.back.tls.certresolver=myresolver"
+      - "traefik.http.services.back.loadbalancer.server.port=8000"
 
   database:
-    container_name: user-database
+    container_name: back-database
     restart: always
     image: postgres:${POSTGRES_VERSION:-16}-alpine
     environment:
@@ -68,7 +68,7 @@ services:
     networks:
       - app-network
     depends_on:
-      - user
+      - back
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.next-app.rule=Host(`${NEXTJS_DOMAIN}`)"
