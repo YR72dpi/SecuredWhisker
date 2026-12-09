@@ -49,8 +49,8 @@ services:
     networks:
       - app-network
 
-  next-app:
-    container_name: next-app
+  front:
+    container_name: front
     build:
       context: ./front/
       dockerfile: Dockerfile
@@ -71,13 +71,13 @@ services:
       - back
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.next-app.rule=Host(`${NEXTJS_DOMAIN}`)"
-      - "traefik.http.routers.next-app.entrypoints=websecure"
-      - "traefik.http.routers.next-app.tls.certresolver=myresolver"
-      - "traefik.http.services.next-app.loadbalancer.server.port=3000"
+      - "traefik.http.routers.front.rule=Host(`${NEXTJS_DOMAIN}`)"
+      - "traefik.http.routers.front.entrypoints=websecure"
+      - "traefik.http.routers.front.tls.certresolver=myresolver"
+      - "traefik.http.services.front.loadbalancer.server.port=3000"
 
-      # - "traefik.http.routers.next-app.entrypoints=web"
-      # - "traefik.http.routers.next-app.middlewares=redirect-to-https"
+      # - "traefik.http.routers.front.entrypoints=web"
+      # - "traefik.http.routers.front.middlewares=redirect-to-https"
       # - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
 
   text-manager-gpt:

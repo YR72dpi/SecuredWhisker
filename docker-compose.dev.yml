@@ -52,8 +52,8 @@ services:
     networks:
       - dev-app-network
 
-  dev-next-app:
-    container_name: dev-next-app
+  dev-front:
+    container_name: dev-front
     build:
       context: ./front/
       dockerfile: Dockerfile.dev
@@ -78,10 +78,10 @@ services:
       - dev-back
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.dev-next-app.rule=Host(`dev.${NEXTJS_DOMAIN}`)"
-      - "traefik.http.routers.dev-next-app.entrypoints=websecure"
-      - "traefik.http.routers.dev-next-app.tls.certresolver=myresolver"
-      - "traefik.http.services.dev-next-app.loadbalancer.server.port=3000"
+      - "traefik.http.routers.dev-front.rule=Host(`dev.${NEXTJS_DOMAIN}`)"
+      - "traefik.http.routers.dev-front.entrypoints=websecure"
+      - "traefik.http.routers.dev-front.tls.certresolver=myresolver"
+      - "traefik.http.services.dev-front.loadbalancer.server.port=3000"
 
 networks:
   dev-app-network:
