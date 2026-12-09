@@ -53,6 +53,7 @@
     "@types/ua-parser-js": "^0.7.39",
     "@types/web-bluetooth": "^0.0.21",
     "@types/web-push": "^3.6.4",
+    "baseline-browser-mapping": "^2.11.43",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.5",
     "postcss": "^8",
