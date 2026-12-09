@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server'
 
 const ALLOWED_IPS = process.env.NEXT_PUBLIC_IP_WHITELIST ?? ""
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
 
     const ip = request.headers.get('x-real-ip') ||
         request.headers.get('x-forwarded-for')?.split(',')[0] ||
