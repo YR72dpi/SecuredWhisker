@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"net/http"
+	"strconv"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -13,7 +14,7 @@ import (
 type incomingMessage struct {
 	Payload string `json:"payload"`
 	Room    string `json:"room"`
-	ForWhom string `json:"forWhom"`
+	ForWhom int `json:"forWhom"`
 }
 
 // SaveMessage mirrors MessagesController::saveMessage: persists a batch of
@@ -25,12 +26,21 @@ func (d *Dependencies) SaveMessage(c *gin.Context) {
 		return
 	}
 
+	d.Logger.Infof("Received %d messages", len(payloads))
+
 	now := time.Now()
-	for _, payload := range payloads {
+	for i, payload := range payloads {
+		d.Logger.Infof(
+			"Message %d: Room=%s, ForWhom=%d, Payload=%s",
+			i,
+			payload.Room,
+			payload.ForWhom,
+			payload.Payload,
+		)
 		message := &models.MessageRegister{
 			RoomID:         payload.Room,
 			DateTime:       now,
-			ForWhom:        payload.ForWhom,
+			ForWhom:		strconv.Itoa(payload.ForWhom),
 			MessagePayload: payload.Payload,
 		}
 		if err := d.MessageRepo.Create(message); err != nil {
