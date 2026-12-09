@@ -1,6 +1,6 @@
 services:
   dev-back:
-    container_name: dev-back-microservice
+    container_name: dev-back
     build:
       context: ./back
       dockerfile: Dockerfile.dev
@@ -32,7 +32,7 @@ services:
       - "traefik.http.services.dev-back.loadbalancer.server.port=8000"
 
   dev-database:
-    container_name: dev-back-database
+    container_name: dev-database
     restart: always
     image: postgres:${POSTGRES_VERSION:-16}-alpine
     environment:
