@@ -2,13 +2,13 @@ services:
   dev-user:
     container_name: dev-user-microservice
     build:
-      context: ./user
+      context: ./back
       dockerfile: Dockerfile.dev
     ports:
       - '${USER_PORT}:8000'
     volumes:
     # Uncomment the following lines if you want to use volumes for local development
-      - './user/:/app'
+      - './back/:/app'
       - './.env.dev:/app/.env:ro'
     environment:
       APP_ENV: dev

@@ -2,7 +2,7 @@ services:
   user:
     container_name: user-microservice
     build:
-      context: ./user
+      context: ./back
       dockerfile: Dockerfile
     ports:
       - '${USER_PORT}:8000'
