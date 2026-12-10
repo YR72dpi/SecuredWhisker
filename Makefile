@@ -11,3 +11,6 @@ vapid:
 	@echo "VAPID_PUBLIC_KEY=$$(openssl ec -in vapid_private.pem -pubout -outform DER 2>/dev/null | tail -c 65 | base64 -w 0 | tr '+/' '-_' | tr -d '=')"
 	@echo "Keys generated successfully."
 	@rm -f vapid_private.pem vapid_public.pem
+
+aes-key:
+	@openssl rand -hex 16
