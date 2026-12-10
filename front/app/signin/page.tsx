@@ -33,16 +33,17 @@ const formSchema = z.object({
   path: ["confirmPassword"],
 });
 
+type FormValues = z.infer<typeof formSchema>
+
 export default function Home() {
 
   const [subscribeError, setSubscribeError] = useState<string>("")
-  const [pendingValues, setPendingValues] = useState<z.infer<typeof formSchema> | null>(null)
   const [canShowPage, setCanShowPage] = useState<boolean>(false)
   const [isLoading, setIsLoading] = useState<boolean>(false)
 
   const router = useRouter()
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       username: "",
@@ -51,53 +52,44 @@ export default function Home() {
     },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
+  // Only called by handleSubmit when the zod validation passed
+  const onSubmit = async (values: FormValues) => {
     setIsLoading(true)
-    setPendingValues(values)
-  }
+    setSubscribeError("")
 
-  useEffect(() => {
-    if (!pendingValues) return;
-
-    const doSubmit = async () => {
+    try {
       const serverPublicKey = await UserApi.getApiPublicKey();
-      const passwordCrypted = await RsaLib.textToCrypted(pendingValues.password, serverPublicKey)
+      const passwordCrypted = await RsaLib.textToCrypted(values.password, serverPublicKey)
 
-      const generateRSAKeypair = await RsaLib.generateRSAKeyPair()
-      const userPublicKey = generateRSAKeypair.publicKey
-      const userPrivateKey = generateRSAKeypair.privateKey
-
-      await SwDb.addPrivateKey(btoa(userPrivateKey))
+      const { publicKey, privateKey } = await RsaLib.generateRSAKeyPair()
+      await SwDb.addPrivateKey(btoa(privateKey))
 
       const subscribe: SubscribeResponse = await UserApi.subscribe({
-        username: pendingValues.username,
+        username: values.username,
         password: passwordCrypted,
-        publicKey: btoa(userPublicKey)
+        publicKey: btoa(publicKey)
       })
 
       if (subscribe === undefined) {
         setSubscribeError("Server error")
-        setIsLoading(false)
       } else if (!subscribe.ok) {
         setSubscribeError(subscribe.message)
-        setIsLoading(false)
       } else {
-        setSubscribeError("")
         router.push("/login")
       }
-      setPendingValues(null)
+    } catch (error) {
+      console.error(error)
+      setSubscribeError("Something went wrong, please try again.")
+    } finally {
+      setIsLoading(false)
     }
-
-    doSubmit()
-  }, [pendingValues, router])
+  }
 
   useEffect(() => {
     (async () => {
-
       const jwtToken = await JwtTokenLib.isValidJwtToken()
       if (jwtToken) window.location.replace("/chat");
       else setCanShowPage(true)
-
     })();
   }, []);
 
