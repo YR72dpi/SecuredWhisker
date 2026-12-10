@@ -77,8 +77,8 @@ export async function unsubscribeUser(
 }
 
 export async function sendNotification(sub: string, from: string) {
-  const subsciption = JSON.parse(sub) as PushSubscription
   if (!sub) throw new Error('No subscription available')
+  const subsciption = JSON.parse(sub) as PushSubscription
 
   try {
     await webpush.sendNotification(
@@ -96,12 +96,8 @@ export async function sendNotification(sub: string, from: string) {
   }
 }
 
-(async () => {
-  if (await isVapIdOk()) {
-  webpush.setVapidDetails(
-    'mailto:dev@localhost.com',
-    process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
-    process.env.VAPID_PRIVATE_KEY!
-  )
-}
-})()
+webpush.setVapidDetails(
+  'mailto:dev@localhost.com',
+  process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+  process.env.VAPID_PRIVATE_KEY!
+)
