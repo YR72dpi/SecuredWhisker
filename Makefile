@@ -1,5 +1,5 @@
 dev:
-	@echo "\n\n\n=== Make sure you've done `cp .env.dev.example .env.dev` and edit it ! ===\n\n\n"
+	@echo "\n\n\n=== Make sure you've done `cp .env.dev.example .env` and edit it ! ===\n\n\n"
 	sudo docker compose -f docker-compose.dev.yml --env-file .env up --build
 
 vapid:
