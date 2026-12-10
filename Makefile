@@ -1,6 +1,6 @@
 dev:
-	@echo "\n\n\n=== Make sure you've done `cp .env.example .env` and edit it ! ===\n\n\n"
-	sudo docker compose -f docker-compose.dev.yml up --build
+	@echo "\n\n\n=== Make sure you've done 'cp .env.example .env.dev' and edit it ! ===\n\n\n"
+	sudo docker compose -f docker-compose.dev.yml --env-file .env.dev up --build
 
 vapid:
 	@openssl ecparam -name prime256v1 -genkey -noout -out vapid_private.pem
