@@ -22,12 +22,8 @@ export class AesLib {
     encryptedData: string;
     iv: string
   }> => {
-    if (!text || typeof text !== 'string') {
-      throw new Error("Invalid input: 'text' must be a non-empty string.");
-    }
-    if (!keyBase64 || typeof keyBase64 !== 'string') {
-      throw new Error("Invalid input: 'keyBase64' must be a non-empty string.");
-    }
+    if (!text || typeof text !== 'string') throw new Error("Invalid input: 'text' must be a non-empty string.");
+    if (!keyBase64 || typeof keyBase64 !== 'string') throw new Error("Invalid input: 'keyBase64' must be a non-empty string.");
 
     try {
       const key = await AesLib.importKey(keyBase64);
