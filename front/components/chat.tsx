@@ -30,7 +30,7 @@ export function Chat({
     const [selectedLanguage, setSelectedLanguage] = useState<string>("");
     const [haveToSaveMessage, setHaveToSaveMessage] = useState<boolean>(true);
     const [isSavedMessagesPrinted, setIsSavedMessagePrint] = useState<boolean>(false)
-    const showLanguageSelector = process.env.NEXT_PUBLIC_GPT_ENABLED === 'true';
+    const showLanguageSelector = process.env.NEXT_PUBLIC_GPT_URL+"" !== "";
 
     const room = ChatLib.getRoomName(senderDataForChat.id, receiverDataForChat.id)
     const reconnectInterval = useRef<NodeJS.Timeout>();
@@ -113,7 +113,6 @@ export function Chat({
     }, [room])
 
     const sendMessage = async () => {
-
         if (input.trim() !== "" && receiverDataForChat.publicKey && senderDataForChat.publicKey) {
             try {
                 let messageToSend = input;
@@ -125,9 +124,12 @@ export function Chat({
                     myHeaders.append("Authorization", "Bearer " + jwtToken);
                     myHeaders.append("Content-Type", "application/json");
 
-                    // TODO: crypt with the user service publickey before sending 
+                    const app_secret = process.env.NEXT_PUBLIC_APP_SECRET
+                    console.log(app_secret)
+                    const cryptedTextToTranslate = await AesLib.textToCrypted(input, btoa(app_secret))
                     const raw = JSON.stringify({
-                        "sentence": input,
+                        "cryptedSentence": cryptedTextToTranslate.encryptedData,
+                        "iv": cryptedTextToTranslate.iv,
                         "language": selectedLanguage
                     });
 
@@ -138,9 +140,17 @@ export function Chat({
                         redirect: "follow"
                     });
 
-                    const result = await response.json();
-                    // TODO : check if != null before re-assigning
-                    messageToSend = result.translated;
+                    if(response.status === 200) {
+                        const result = await response.json();
+                        const translated = await AesLib.cryptedToText(
+                            result.translatedCrypted,
+                            result.iv,
+                            btoa(app_secret)
+                        )
+                        messageToSend = translated;
+                    }
+                    if(response.status !== 200) toast.error("Translator down")
+
                 }
 
                 const messageHash = await sha256(messageToSend)

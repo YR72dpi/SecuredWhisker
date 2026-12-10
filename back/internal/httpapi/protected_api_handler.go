@@ -6,9 +6,13 @@ import (
 	"io"
 	"net/http"
 	"time"
+	"fmt"
+	"strings"
+	"encoding/base64"
 
 	"github.com/gin-gonic/gin"
 
+	"securedWhisker/back/internal/cryptoutil"
 	"securedWhisker/back/internal/auth"
 	"securedWhisker/back/internal/models"
 )
@@ -273,38 +277,129 @@ func (d *Dependencies) SelfNotificationSubscription(c *gin.Context) {
 
 // Translate mirrors ApiProtectedController::translate: proxies the raw
 // request body to the configured translation API and relays its result.
+type TranslateRequest struct {
+    CryptedSentence string `json:"cryptedSentence" binding:"required"`
+    IV              string `json:"iv" binding:"required"`
+    Language        string `json:"language" binding:"required"`
+}
+
 func (d *Dependencies) Translate(c *gin.Context) {
-	body, err := io.ReadAll(c.Request.Body)
-	if err != nil {
+	var payload TranslateRequest
+
+	if err := c.ShouldBindJSON(&payload); err != nil {
 		JSON(c, http.StatusBadRequest, gin.H{"message": "Invalid request body"})
 		return
 	}
 
-	client := &http.Client{Timeout: 30 * time.Second}
-	req, err := http.NewRequestWithContext(c.Request.Context(), http.MethodPost, d.Config.TranslateAPIURL+"/translate", bytes.NewReader(body))
+	// Decrypt
+	text, err := cryptoutil.CryptedToText(
+		payload.CryptedSentence,
+		payload.IV,
+		base64.StdEncoding.EncodeToString([]byte(d.Config.AppSecret)),
+	)
 	if err != nil {
-		d.Logger.WithError(err).Error("Error while building translate request")
-		JSON(c, http.StatusInternalServerError, gin.H{"message": "Something went wrong"})
+		JSON(c, http.StatusBadRequest, gin.H{"message": "Unable to decrypt message"})
 		return
 	}
+
+	// Build request
+	requestBody := map[string]interface{}{
+		"model": d.Config.GPTModel,
+		"messages": []map[string]string{
+			{
+				"role": "system",
+				"content": "You are a professional translator. Translate the text into the requested language. Return only the translation.",
+			},
+			{
+				"role": "user",
+				"content": fmt.Sprintf("Translate into %s:\n\n%s", payload.Language, text),
+			},
+		},
+		// "temperature": d.Config.GPTTemperature,
+	}
+
+	body, err := json.Marshal(requestBody)
+	if err != nil {
+		JSON(c, http.StatusInternalServerError, gin.H{"message": "Unable to encode request"})
+		return
+	}
+
+	// API request
+	apiURL := strings.TrimRight(d.Config.GPTAPIURL, "/") + "/chat/completions"
+	
+	req, err := http.NewRequestWithContext(
+		c.Request.Context(),
+		http.MethodPost,
+		apiURL,
+		bytes.NewReader(body),
+	)
+	if err != nil {
+		JSON(c, http.StatusInternalServerError, gin.H{"message": "Unable to create request"})
+		return
+	}
+
 	req.Header.Set("Content-Type", "application/json")
+
+	if d.Config.GPTAPIKey != "" {
+		req.Header.Set("Authorization", "Bearer "+d.Config.GPTAPIKey)
+	}
+
+	// Execute
+	client := &http.Client{Timeout: 60 * time.Second}
 
 	resp, err := client.Do(req)
 	if err != nil {
-		d.Logger.WithError(err).Error("Error while calling translate API")
-		JSON(c, http.StatusInternalServerError, gin.H{"message": "Something went wrong"})
+		JSON(c, http.StatusBadGateway, gin.H{"message": "Unable to decrypt message"})
 		return
 	}
 	defer resp.Body.Close()
-
-	var translateResponse struct {
-		Translated string `json:"translated"`
+	
+	// Read response
+	var result struct {
+		Choices []struct {
+			Message struct {
+				Content string `json:"content"`
+			} `json:"message"`
+		} `json:"choices"`
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&translateResponse); err != nil {
-		d.Logger.WithError(err).Error("Error while decoding translate API response")
-		JSON(c, http.StatusInternalServerError, gin.H{"message": "Something went wrong"})
+	
+	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
+		JSON(c, http.StatusBadGateway, gin.H{"message": "Invalid API response"})
 		return
 	}
 
-	JSON(c, http.StatusOK, gin.H{"message": "ok", "translated": translateResponse.Translated})
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		JSON(c, http.StatusBadGateway, gin.H{"message": "Translation API error"})
+		return
+	}
+
+	if len(result.Choices) == 0 {
+		JSON(c, http.StatusBadGateway, gin.H{"message": "No translation returned"})
+		return
+	}
+
+	translated := strings.TrimSpace(result.Choices[0].Message.Content)
+
+	if translated == "" {
+		JSON(c, http.StatusBadGateway, gin.H{"message": "Empty translation"})
+		return
+	}
+
+	translatedMock := "wesh"
+	encrypted, err := cryptoutil.TextToCrypted(translatedMock, base64.StdEncoding.EncodeToString([]byte(d.Config.AppSecret)))
+	if err != nil {
+		JSON(c, http.StatusInternalServerError, gin.H{"message": "Error while crypting translated message"})
+		return
+	}
+	
+	JSON(c, http.StatusOK, gin.H{
+		"message":    "ok",
+		"translatedCrypted": encrypted.EncryptedData,
+		"iv": encrypted.IV,
+	})
 }
+
+
+
+
+

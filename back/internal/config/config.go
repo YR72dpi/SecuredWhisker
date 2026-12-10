@@ -10,7 +10,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/joho/godotenv"
 	"github.com/sirupsen/logrus"
 )
 
@@ -19,15 +18,10 @@ type Config struct {
 	AppEnv  string // dev | prod | test
 	AppPort string
 	Version string
-
 	AppSecret string
-
 	DatabaseURL string
-
 	CORSAllowOrigin string
-
 	JWTTokenTTL int // seconds
-
 	// JWTPrivateKeyPath / JWTPublicKeyPath / JWTPassphrase configure the RS256
 	// keypair used to sign/verify JWTs (same variable names as the former
 	// Symfony LexikJWTAuthenticationBundle: JWT_SECRET_KEY, JWT_PUBLIC_KEY,
@@ -36,13 +30,12 @@ type Config struct {
 	JWTPrivateKeyPath string
 	JWTPublicKeyPath  string
 	JWTPassphrase     string
-
 	LimitMessagesAge string
-
-	TranslateAPIURL string
-
+	GPTAPIURL string
+	GPTAPIKey string
+	GPTModel string
+	GPTTemperature string
 	KeysDir string // directory holding the RSA keypair used for client <-> server encryption
-
 	LogLevel string
 }
 
@@ -52,14 +45,14 @@ type Config struct {
 func Load() *Config {
 	// Try the local .env first, then fall back to the repository-wide .env
 	// (used when this service runs from the monorepo root in docker-compose).
-	for _, candidate := range []string{".env", filepath.Join("..", ".env")} {
-		if _, err := os.Stat(candidate); err == nil {
-			if err := godotenv.Load(candidate); err != nil {
-				logrus.WithError(err).WithField("file", candidate).Warn("Failed to load .env file")
-			}
-			break
-		}
-	}
+	// for _, candidate := range []string{".env", filepath.Join("..", ".env")} {
+	// 	if _, err := os.Stat(candidate); err == nil {
+	// 		if err := godotenv.Load(candidate); err != nil {
+	// 			logrus.WithError(err).WithField("file", candidate).Warn("Failed to load .env file")
+	// 		}
+	// 		break
+	// 	}
+	// }
 
 	cfg := &Config{
 		AppEnv:  getEnv("APP_ENV", "dev"),
@@ -80,7 +73,10 @@ func Load() *Config {
 
 		LimitMessagesAge: getEnv("LIMIT_MESSAGES_AGE", "-1 week"),
 
-		TranslateAPIURL: os.Getenv("TRANSLATE_API_URL"),
+		GPTAPIURL: 		os.Getenv("GPT_API_URL"),
+		GPTAPIKey: 		os.Getenv("GPT_API_KEY"),
+		GPTModel: 		os.Getenv("GPT_MODEL"),
+		GPTTemperature: os.Getenv("GPT_TEMPERATURE"),
 
 		KeysDir: getEnv("RSA_KEYS_DIR", filepath.Join("config", "keys")),
 
