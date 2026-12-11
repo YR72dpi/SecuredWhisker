@@ -3,7 +3,7 @@
 ![Banner](docs/banner.png)
 
 <sub><i>
-AI-Generated and photoshopped logo
+No longer AI-Generated. Just self-made logo 🫪
 </i></sub>
 
 ---
