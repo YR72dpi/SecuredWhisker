@@ -79,7 +79,7 @@ export function AppSidebar({ identifier, publicKey, username, hasVapId }: AppSid
                   <div className="flex items-center gap-2">
                     <Shield className="h-5 w-5" />
                     <div className="flex flex-col gap-0.5 leading-none">
-                      <span className="font-semibold">Secured Whisker</span>
+                      <span className="font-semibold">Asygram</span>
                       <span className="text-xs text-muted-foreground">
                         {version ? `v${version}` : "Development"}
                       </span>
@@ -93,7 +93,7 @@ export function AppSidebar({ identifier, publicKey, username, hasVapId }: AppSid
                   <Link
                     href="https://github.com/YR72dpi/SecuredWhisker"
                     target="_blank"
-                    title="Secured Whisker's repository"
+                    title="Asygram's repository"
                     className="flex items-center gap-2"
                   >
                     <Github className="size-4" />
@@ -106,7 +106,7 @@ export function AppSidebar({ identifier, publicKey, username, hasVapId }: AppSid
                   <Link
                     href="https://github.com/YR72dpi/SecuredWhisker/blob/main/docs/changelog.md"
                     target="_blank"
-                    title="Secured Whisker's changelog"
+                    title="Asygram's changelog"
                     className="flex items-center gap-2"
                   >
                     <FileText className="size-4" />

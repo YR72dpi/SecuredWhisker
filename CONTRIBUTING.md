@@ -1,6 +1,6 @@
-# Contributing to Secured Whisker
+# Contributing to Asygram
 
-Thank you for your interest in contributing to Secured Whisker! This document explains how to contribute effectively and respectfully.
+Thank you for your interest in contributing to Asygram! This document explains how to contribute effectively and respectfully.
 
 ## General Rules
 

@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { KeyboardShortcutProvider } from "@/components/KeyboardShortcutProvider";
 
 const APP_NAME = "Secure Whisker";
-const APP_DEFAULT_TITLE = "Secured Whisker";
+const APP_DEFAULT_TITLE = "Asygram";
 const APP_TITLE_TEMPLATE = "%s - PWA App";
 const APP_DESCRIPTION = "Free et secured chat platform";
 
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#FFFFFF",
 };
 
 const geistSans = localFont({
@@ -70,7 +70,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning dir="ltr">
       <head>
-        <link rel="icon" href="/icons/favicon.ico" />
+        <link rel="icon" type="image/png" href="icons/favicon.png" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-In the interest of fostering an open and welcoming community, we as contributors and maintainers of Secured Whisker pledge to respect all people who contribute to the project. We are committed to providing a friendly, safe and welcoming environment for everyone.
+In the interest of fostering an open and welcoming community, we as contributors and maintainers of Asygram pledge to respect all people who contribute to the project. We are committed to providing a friendly, safe and welcoming environment for everyone.
 
 ## Our Standards
 
@@ -40,7 +40,7 @@ This Code of Conduct applies to all project spaces — including but not limited
 
 ## Attribution
 
-This Code of Conduct is adapted for Secured Whisker from common community guidelines and established open-source conduct policies.
+This Code of Conduct is adapted for Asygram from common community guidelines and established open-source conduct policies.
 
 ---
 

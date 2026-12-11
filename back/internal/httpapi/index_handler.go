@@ -16,7 +16,7 @@ func (d *Dependencies) IndexHandler(c *gin.Context) {
 	}
 
 	JSON(c, http.StatusOK, gin.H{
-		"message":          "That's Secured Whisker's user micro service",
+		"message":          "That's Asygram's user micro service",
 		"status":           200,
 		"isDbConnectionOk": isDBConnectionOK,
 		"env":              d.Config.AppEnv,

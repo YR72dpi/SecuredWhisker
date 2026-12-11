@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "SecWhis",
-    name: 'Secured Whisker',
+    name: 'Asygram',
     short_name: 'SecWhis',
     description: 'The secured and open source chat',
     lang: "en",

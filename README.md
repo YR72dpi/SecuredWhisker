@@ -1,4 +1,4 @@
-# Secured Whisker — Encrypted, privacy-first messaging
+# Asygram — Encrypted, privacy-first messaging
 
 ![Banner](docs/banner.png)
 
@@ -8,9 +8,9 @@ AI-Generated and photoshopped logo
 
 ---
 
-Secured Whisker is a secure messaging application built around privacy-by-default. Client-side end-to-end encryption, per-user RSA key management, and a microservices architecture make the project scalable and production-ready.
+Asygram is a secure messaging application built around privacy-by-default. Client-side end-to-end encryption, per-user RSA key management, and a microservices architecture make the project scalable and production-ready.
 
-Why Secured Whisker?
+Why Asygram?
 
 - Privacy-first: private keys are owned and managed by users in their browsers.
 - Real-time: WebSocket-based message delivery for low-latency communication.

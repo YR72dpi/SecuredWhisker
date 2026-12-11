@@ -1,6 +1,6 @@
 # Security Policy
 
-If you discover a vulnerability affecting Secured Whisker, please report it responsibly.
+If you discover a vulnerability affecting Asygram, please report it responsibly.
 
 Responsible disclosure process
 

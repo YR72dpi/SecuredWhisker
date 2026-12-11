@@ -156,7 +156,7 @@ export default function Home() {
         )}
 
         <a href="https://github.com/YR72dpi/SecuredWhisker2.0" className="fixed bottom-5 flex gap-1">
-          Secured Whisker <img alt="new tab" src="/icons/newTab.svg" width="20" height="20" style={{ width: "20px", height: "auto" }} />
+          Asygram <img alt="new tab" src="/icons/newTab.svg" width="20" height="20" style={{ width: "20px", height: "auto" }} />
         </a>
       </div>
     )
