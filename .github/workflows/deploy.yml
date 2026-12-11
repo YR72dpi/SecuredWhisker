@@ -3,10 +3,21 @@ name: Deploy
 on:
   push:
     branches:
-      - beta
+    
 
 jobs:
+  lint-nextjs:
+    uses: ./.github/workflows/lint-nextjs.yml
+  security-go:
+    uses: ./.github/workflows/security-check-go.yml
+  security-nextjs:
+    uses: ./.github/workflows/security-check-nextjs.yml
+
   deploy:
+    needs:
+      - lint-nextjs
+      - security-go
+      - security-nextjs
     runs-on: ubuntu-latest
     steps:
       - run: |

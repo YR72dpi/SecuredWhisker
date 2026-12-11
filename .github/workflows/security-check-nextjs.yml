@@ -3,14 +3,7 @@ name: Dependency Security Check - NextJS
 on:
   schedule:
     - cron: "0 19 * * 4"
-  push:
-    branches:
-      - main
-      - develop 
-  pull_request:
-    branches:
-      - main
-      - beta
+  workflow_call:
 
 jobs:
   
