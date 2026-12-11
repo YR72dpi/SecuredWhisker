@@ -87,23 +87,22 @@ docker compose --env-file .env.dev -f docker-compose.dev.yml up --build
 
 ## ChangeLog
 
-## [1.4.4] - 2026-11-04
+## [2.0.0] - 2026-12-11
 
 ### Added
 
-- Document SecuredWhisker KeyBox as a private-key protection option.
+- New Makefile for development and project management tasks.
+- Frontend `AGENTS.md` to document development guidelines.
+- Encryption of the translated sentence between front and back (AES with app_secret as key)
 
 ### Changed
 
-- Enable GitHub Actions on pushes and pull requests.
-- Upgrade service runtimes and tooling, including PHP 8.5, Go 1.26.10, and the frontend lint configuration.
-- Align Dockerfiles, Compose services, and environment variables.
-- Enable Doctrine native lazy objects.
+- Project name (so logo too)
+- All backend (websocket and symfony) migrate to a unique full Golang bakend
 
 ### Fixed
 
-- Resolve Composer and Go dependency vulnerability findings.
-- Remove the Doctrine and Symfony deprecation warnings.
+/
 
 ---
 

@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/) 2.0.0.
 
+## [2.0.0] - 2026-12-11
+
+### Added
+
+- New Makefile for development and project management tasks.
+- Frontend `AGENTS.md` to document development guidelines.
+- Encryption of the translated sentence between front and back (AES with app_secret as key)
+
+### Changed
+
+- Project name (so logo too)
+- All backend (websocket and symfony) migrate to a unique full Golang bakend
+
+### Fixed
+
+/
+
 ## [1.4.5] - 2026-12-04
 
 ### Added
@@ -18,7 +35,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - Resolve Go and Symfony security vulnerabilities reported by dependency scans.
-
 
 ## [1.4.4] - 2026-11-04
 
