@@ -25,7 +25,7 @@ jobs:
           ssh-private-key: ${{ secrets.VPS_SSH_KEY }}
 
       - name: Mettre à jour le dépôt distant
-        run: ssh debian@${{ secrets.ip }} "cd ~/SecuredWhisker && git pull origin beta"
+        run: ssh debian@${{ secrets.ip }} "cd ~/Asygram && git pull origin beta"
 
       - name: Redémarrage du docker
-        run: ssh debian@${{secrets.ip}} "cd ~/SecuredWhisker && sudo docker compose up -d --build --force-recreate"
+        run: ssh debian@${{secrets.ip}} "cd ~/Asygram && sudo docker compose up -d --build --force-recreate"
