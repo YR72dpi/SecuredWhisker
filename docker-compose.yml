@@ -3,10 +3,7 @@ services:
     container_name: back-database
     restart: always
     image: postgres:${POSTGRES_VERSION:-16}-alpine
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_USER: ${POSTGRES_USER}
+    env_file: .env
     healthcheck:
       test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB}", "-U", "${POSTGRES_USER}"]
       interval: 10s
@@ -30,16 +27,8 @@ services:
     volumes:
       - ./docker/jwt:/app/config/jwt:rw
       - ./docker/keys:/app/config/keys:rw
+    env_file: .env
     environment:
-      APP_ENV: prod
-      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN}
-      LIMIT_MESSAGES_AGE: ${LIMIT_MESSAGES_AGE}
-      TRANSLATE_API_URL: ${GPT_API_URL}
-      GPT_API_URL: ${GPT_API_URL}
-      GPT_API_KEY: ${GPT_API_KEY}
-      GPT_MODEL: ${GPT_MODEL}
-      GPT_TEMPERATURE: ${GPT_TEMPERATURE}
-      APP_SECRET: ${APP_SECRET}
       DATABASE_URL: "pgsql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}?serverVersion=16&charset=utf8"    
     depends_on:
       database:
@@ -71,8 +60,8 @@ services:
         NEXT_PUBLIC_IP_WHITELIST: ${IP_WHITELIST}
         NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY}
         NEXT_PUBLIC_APP_SECRET: ${APP_SECRET}
+    env_file: .env
     environment:
-      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY}
       NEXT_PUBLIC_NEXTJS_DOMAIN: ${NEXTJS_DOMAIN}
     restart: always
     ports:
