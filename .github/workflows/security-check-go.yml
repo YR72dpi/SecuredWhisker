@@ -31,6 +31,6 @@ jobs:
           go mod download
 
       - name: Analyze dependencies with govulncheck
-        working-directory: ./user
+        working-directory: ./back
         run: |
           govulncheck ./...
