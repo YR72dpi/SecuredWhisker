@@ -30,7 +30,7 @@ jobs:
           go install golang.org/x/vuln/cmd/govulncheck@latest
 
       - name: Download dependencies
-        working-directory: ./user
+        working-directory: ./back
         run: |
           go mod tidy
           go mod download
