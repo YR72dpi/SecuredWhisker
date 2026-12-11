@@ -17,9 +17,9 @@ Why Asygram?
 - Extensible: microservices (Go, Next.js) and an optional translation service.
 - Developer-friendly: Docker Compose, CI workflows and clear modular structure.
 
-[![CI Status](https://github.com/YR72dpi/SecuredWhisker/actions/workflows/security-check-go.yml/badge.svg?branch=main "CI Status")](https://github.com/yr72dpi/SecuredWhisker/actions/workflows/security-check-go.yml?query=branch%3Amain)
-[![CI Status](https://github.com/YR72dpi/SecuredWhisker/actions/workflows/security-check-nextjs.yml/badge.svg?branch=main "CI Status")](https://github.com/yr72dpi/SecuredWhisker/actions/workflows/security-check-front.yml?query=branch%3Amain)
-[![CI Status](https://github.com/YR72dpi/SecuredWhisker/actions/workflows/lint-nextjs.yml/badge.svg?branch=dev "CI Status")](https://github.com/yr72dpi/SecuredWhisker/actions/workflows/lint-nextjs.yml?query=branch%3Adev)
+[![CI Status](https://github.com/YR72dpi/Asygram/actions/workflows/security-check-go.yml/badge.svg?branch=main "CI Status")](https://github.com/yr72dpi/Asygram/actions/workflows/security-check-go.yml?query=branch%3Amain)
+[![CI Status](https://github.com/YR72dpi/Asygram/actions/workflows/security-check-nextjs.yml/badge.svg?branch=main "CI Status")](https://github.com/yr72dpi/Asygram/actions/workflows/security-check-front.yml?query=branch%3Amain)
+[![CI Status](https://github.com/YR72dpi/Asygram/actions/workflows/lint-nextjs.yml/badge.svg?branch=dev "CI Status")](https://github.com/yr72dpi/Asygram/actions/workflows/lint-nextjs.yml?query=branch%3Adev)
 
 ## 😎 Features 
 
@@ -54,8 +54,8 @@ You can copy the key pair too and save it yourself.
 <!-- docker-compose --env-file .env.dev -f docker-compose.dev.yml up -->
 
 ``` bash 
-git clone --recurse-submodules https://github.com/YR72dpi/SecuredWhisker.git
-cd SecuredWhisker
+git clone --recurse-submodules https://github.com/YR72dpi/Asygram.git
+cd Asygram
 mv .env.example .env
 # Now, edit .env, I can't do everything for you.
 sudo docker compose up --build -d
