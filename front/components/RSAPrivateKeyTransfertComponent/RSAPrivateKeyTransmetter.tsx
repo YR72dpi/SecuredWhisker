@@ -20,7 +20,7 @@ export const RSAPrivateKeyTransmetter = () => {
     const [showPassword, setShowPassword] = useState<boolean | null>(null)
 
     const [qrCodeId, setQrCodeId] = useState<string>("");
-    const passwordRef = useRef<StringKeyToCrypt|null>()
+    const passwordRef = useRef<StringKeyToCrypt|null>(null)
 
     const generateQrCode = async () => {
         (async () => {
