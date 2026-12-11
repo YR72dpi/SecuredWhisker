@@ -1,3 +1,5 @@
+.PHONY: dev vapid app_secret
+
 dev:
 	@echo "\n\n\n=== Make sure you've done 'cp .env.example .env.dev' and edit it ! ===\n\n\n"
 	sudo docker compose -f docker-compose.dev.yml --env-file .env.dev up --build
@@ -12,5 +14,5 @@ vapid:
 	@echo "Keys generated successfully."
 	@rm -f vapid_private.pem vapid_public.pem
 
-aes-key:
+app_secret:
 	@openssl rand -hex 16
