@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
  
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    id: "SecWhis",
+    id: "Asygram",
     name: 'Asygram',
-    short_name: 'SecWhis',
+    short_name: 'Asygram',
     description: 'The secured and open source chat',
     lang: "en",
     start_url: '/',
