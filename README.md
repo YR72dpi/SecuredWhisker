@@ -51,13 +51,17 @@ You can copy the key pair too and save it yourself.
 
 ## 🤔 How to use 
 
-<!-- docker-compose --env-file .env.dev -f docker-compose.dev.yml up -->
-
 ``` bash 
-git clone --recurse-submodules https://github.com/YR72dpi/Asygram.git
+git clone https://github.com/YR72dpi/Asygram.git
 cd Asygram
-mv .env.example .env
+cp .env.example .env
+
 # Now, edit .env, I can't do everything for you.
+
+# You can use "make app_secret" for APP_SECRET and POSTGRES_PASSWORD
+
+# and "make vapid" for VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY (gonna install xxd)
+
 sudo docker compose up --build -d
 ```
 
