@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"securedWhisker/back/internal/models"
+	"asygram/back/internal/models"
 )
 
 // MessageRegisterRepository provides persistence operations for

@@ -3,8 +3,8 @@ package httpapi
 import (
 	"github.com/gin-gonic/gin"
 
-	"securedWhisker/back/internal/auth"
-	"securedWhisker/back/internal/wsrelay"
+	"asygram/back/internal/auth"
+	"asygram/back/internal/wsrelay"
 )
 
 // RegisterRoutes mounts every route of the service, mirroring the Symfony

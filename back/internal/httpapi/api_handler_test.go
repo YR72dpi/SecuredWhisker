@@ -10,9 +10,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 
-	"securedWhisker/back/internal/cache"
-	"securedWhisker/back/internal/config"
-	"securedWhisker/back/internal/cryptoutil"
+	"asygram/back/internal/cache"
+	"asygram/back/internal/config"
+	"asygram/back/internal/cryptoutil"
 )
 
 func newTestDeps(t *testing.T) *Dependencies {

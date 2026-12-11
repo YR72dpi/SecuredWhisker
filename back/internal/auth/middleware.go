@@ -7,8 +7,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 
-	"securedWhisker/back/internal/models"
-	"securedWhisker/back/internal/repository"
+	"asygram/back/internal/models"
+	"asygram/back/internal/repository"
 )
 
 // ContextUserKey is the gin.Context key under which the authenticated user

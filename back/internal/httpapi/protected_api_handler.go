@@ -12,9 +12,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"securedWhisker/back/internal/cryptoutil"
-	"securedWhisker/back/internal/auth"
-	"securedWhisker/back/internal/models"
+	"asygram/back/internal/cryptoutil"
+	"asygram/back/internal/auth"
+	"asygram/back/internal/models"
 )
 
 // ProtectedData mirrors ApiProtectedController::protectedData: a trivial

@@ -4,12 +4,12 @@ import (
 	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"
 
-	"securedWhisker/back/internal/auth"
-	"securedWhisker/back/internal/cache"
-	"securedWhisker/back/internal/config"
-	"securedWhisker/back/internal/cryptoutil"
-	"securedWhisker/back/internal/repository"
-	"securedWhisker/back/internal/wsrelay"
+	"asygram/back/internal/auth"
+	"asygram/back/internal/cache"
+	"asygram/back/internal/config"
+	"asygram/back/internal/cryptoutil"
+	"asygram/back/internal/repository"
+	"asygram/back/internal/wsrelay"
 )
 
 // Dependencies groups every shared service needed by the HTTP handlers,

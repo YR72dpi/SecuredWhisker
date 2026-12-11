@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"securedWhisker/back/internal/models"
+	"asygram/back/internal/models"
 )
 
 // UserRepository provides persistence operations for models.User, mirroring
