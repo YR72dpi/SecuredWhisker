@@ -124,7 +124,7 @@ export function Chat({
                     myHeaders.append("Authorization", "Bearer " + jwtToken);
                     myHeaders.append("Content-Type", "application/json");
 
-                    const app_secret = process.env.NEXT_PUBLIC_APP_SECRET
+                    const app_secret = process.env.NEXT_PUBLIC_APP_SECRET ?? ""
                     console.log(app_secret)
                     const cryptedTextToTranslate = await AesLib.textToCrypted(input, btoa(app_secret))
                     const raw = JSON.stringify({
